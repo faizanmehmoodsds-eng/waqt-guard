@@ -17,14 +17,15 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Build Debug APK
+      - name: Unzip & Build Debug APK
         run: |
-          if [ -f "waqt-guard/settings.gradle.kts" ]; then
-            cd waqt-guard
-          fi
+          rm -rf build_src
+          mkdir build_src
+          unzip -o waqt-guard-project.zip -d build_src
+          cd build_src
           gradle assembleDebug --stacktrace
       - name: Upload WaqtGuard APK
         uses: actions/upload-artifact@v4
         with:
           name: WaqtGuard-APK
-          path: '**/app/build/outputs/apk/debug/app-debug.apk'
+          path: build_src/app/build/outputs/apk/debug/app-debug.apk
